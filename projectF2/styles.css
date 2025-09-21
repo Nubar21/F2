@@ -1,0 +1,123 @@
+body {
+  background-color: mediumslateblue;
+  font-family: system-ui;
+}
+
+.todo__box {
+  font-style: Times;
+  font-weight: normal;
+  font-size: 150%;
+  text-align: center;
+  text-shadow: rgb(244, 243, 240) 1px 0 10px;
+}
+
+.todo__title {
+  font-style: Times;
+  font-weight: normal;
+  font-size: 100%;
+  text-align: center;
+}
+
+.todo-input {
+  width: 190px;
+  font-size: medium;
+}
+
+.todo-btn {
+  font-size: medium;
+}
+
+.form-control {
+  margin-right: 40px;
+  margin-left: 30px;
+  margin-top: 13px;
+  margin-bottom: 13px;
+}
+
+.todo__row {
+  border-radius: 10%;
+  background-color: ivory;
+  padding: 10px 10px 30px 70px;
+  white-space: nowrap;
+  display: inline-block;
+  width: auto;
+  height: auto;
+}
+
+.checked {
+  border-radius: 15%;
+  text-align: center;
+  font-size: 100%;
+  width: 50%;
+  height: 500;
+  padding: 30px 10px 30px 10px;
+  white-space: nowrap;
+  align-items: center;
+}
+
+.todo {
+  border-radius: 17%;
+  text-align: center;
+  font-size: 80%;
+  background-color: ivory;
+  width: 900px;
+  height: 700;
+  padding: 20px 30px 30px 70px;
+  white-space: nowrap;
+  align: center;
+  display: flex;
+  place-items: center;
+  margin-top: 60px;
+  margin-left: 350px;
+}
+
+.btn {
+  display: inline-block;
+  color: #008000;
+  margin-right: 20px;
+}
+
+.todo-list li span {
+  display: flex;
+  position: absolute;
+  top: 5px;
+  width: 40px;
+  height: 40px;
+  position: relative;
+}
+
+.checkbox {
+  margin-top: 20px;
+  margin-right: 40px;
+  margin-bottom: 20px;
+  margin-left: 40px;
+  display: flex;
+}
+
+.completed {
+  color: gray;
+  text-decoration: line-through;
+}
+
+/*стили для спиннера*/
+.spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 999;
+}
+
+.loader {
+  border: 8px solid #bcda6b; /* светлый фон */
+  border-top: 8px solid #555509; /* цвет спиннера */
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
