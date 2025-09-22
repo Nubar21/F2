@@ -2,6 +2,9 @@ import {
   addTaskOnServer,
   API_BASE
 } from './api.js';
+import { createTaskElement,
+  clearList
+ } from './ui.js';
 
 let tasks = [];
 const todoInput = document.getElementById("todo-input");
@@ -9,6 +12,11 @@ const todoForm = document.getElementById("todo-form");
 const todoList = document.getElementById("todo-list");
 //спиннер
 export const spinner = document.getElementById("spinner");
+
+// Сохранение задач в localStorage
+function saveLocalTasks(tasks) {
+  localStorage.setItem('tasks', JSON.stringify(tasks));
+}
 
 // Загрузка задач с API при запуске
 async function loadTasks() {
@@ -36,6 +44,7 @@ async function loadTasks() {
 }
 
 // Добавление задачи через API
+//эта функция была вынесена в модуль api.js
 async function addTask() {
   const text = todoInput.value.trim();
   if (!text) {
@@ -43,20 +52,28 @@ async function addTask() {
     return;
   }
 
-  const newTask = addTaskOnServer();
-
-  const taskForUI = {
-    id: newTask.id,
-    todo: newTask.todo,
-    completed: newTask.completed,
+  const newTask = {
+    id: 1,
+    todo: text,
+    completed: false,
+    userId: 5,
   };
 
-  tasks.push(taskForUI);
-  createTaskElement(taskForUI);
+  tasks.push(newTask);
+  createTaskElement(newTask);
   todoInput.value = "";
+
+  try {
+    await addTaskOnServer(newTask);
+    saveLocalTasks(tasks);
+  } catch (error) {
+    console.error("Ошибка добавления задачи:", error);
+    alert(error.message);
+    deleteTask(newTask.id); // удаляем задачу из UI и локального массива при ошибке добавления на сервер
+  }
 }
 
-// Обновление задачи (статуса completion)
+// Обновление задачи
 async function updateTask(task) {
   try {
     const response = await fetch(`${API_BASE}/${task.id}`, {
@@ -97,33 +114,9 @@ async function deleteTask(id) {
   }
 }
 
-// Создаем элемент задачи для UI
-function createTaskElement(task) {
-  const li = document.createElement("li");
-  li.textContent = task.todo;
-  li.setAttribute("data-id", task.id);
-
-  const checkbox = document.createElement("input");
-  checkbox.type = "checkbox";
-  checkbox.className = "form-control";
-  checkbox.checked = task.completed;
-
-  // Вставляем чекбокс перед текстом
-  li.textContent = "";
-  li.appendChild(checkbox);
-  li.appendChild(document.createTextNode(" " + task.todo));
-
-  if (task.completed) {
-    li.classList.add("completed");
-  }
-
-  const deleteBtn = document.createElement("button");
-  deleteBtn.textContent = "Удалить";
-  deleteBtn.className = "btn";
-  li.appendChild(deleteBtn);
-
-  todoList.appendChild(li);
-}
+// где-то в функции обновления списка:
+const taskElement = createTaskElement(task);
+todoList.appendChild(taskElement);
 
 // Отправка формы — добавление задачи
 todoForm.addEventListener("submit", function (e) {
@@ -164,3 +157,4 @@ todoList.addEventListener("click", function (e) {
 
 // При загрузке страницы загружаем задачи с API
 loadTasks();
+
