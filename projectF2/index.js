@@ -7,9 +7,6 @@ import { createTaskElement,
  } from './ui.js';
 
 let tasks = [];
-const todoInput = document.getElementById("todo-input");
-const todoForm = document.getElementById("todo-form");
-const todoList = document.getElementById("todo-list");
 //спиннер
 export const spinner = document.getElementById("spinner");
 
