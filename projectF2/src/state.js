@@ -1,4 +1,4 @@
-//модуль будет работать с localStorage
+//управление локальным состоянием
 import { addTaskOnServer as apiAddTask } from './api.js';
 
 let tasks = [];
@@ -34,4 +34,27 @@ async function addTaskOnServer(text) {
     saveLocalTasks();
     throw error;
   }
+}
+
+//код от ИИ
+
+export function setTasks(newTasks) {
+  tasks = newTasks;
+}
+
+export function getTasks() {
+  return tasks;
+}
+
+export function addTask(task) {
+  tasks.push(task);
+}
+
+export function updateTask(updatedTask) {
+  const index = tasks.findIndex(t => t.id === updatedTask.id);
+  if (index !== -1) tasks[index] = updatedTask;
+}
+
+export function removeTask(taskId) {
+  tasks = tasks.filter(t => t.id !== taskId);
 }
