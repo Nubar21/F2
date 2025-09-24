@@ -3,7 +3,12 @@ import { addTaskOnServer as apiAddTask } from './api.js';
 
 let tasks = [];
 
-async function addTaskOnServer(text) {
+// Сохранение задач в localStorage
+function saveLocalTasks(tasks) {
+  localStorage.setItem('tasks', JSON.stringify(tasks));
+}
+
+async function addTaskState(text) {
   if (!text.trim()) {
     throw new Error("Нужно ввести задачу");
   }
@@ -22,7 +27,7 @@ async function addTaskOnServer(text) {
   try {
     // Вызываем функцию из api.js, которая делает запрос на сервер
     const savedTask = await apiAddTask(newTask);
-    
+
     // Обновляем локальный task (например, подставляем id, полученный с сервера)
     Object.assign(newTask, savedTask);
 

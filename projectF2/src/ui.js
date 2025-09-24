@@ -1,11 +1,33 @@
 //отрисовка и обновление интерфейса
-const todoInput = document.getElementById("todo-input");
-const todoForm = document.getElementById("todo-form");
-const todoList = document.getElementById("todo-list");
+export const todoInput = document.getElementById("todo-input");
+export const todoForm = document.getElementById("todo-form");
+export const todoList = document.getElementById("todo-list");
+export const spinner = document.getElementById("spinner");
 
 export function createTaskElement(task) {
   const li = document.createElement("li");
-  // создаём структуру li здесь...
+  li.textContent = task.todo;
+  li.setAttribute("data-id", task.id);
+
+  const checkbox = document.createElement("input");
+  checkbox.type = "checkbox";
+  checkbox.className = "form-control";
+  checkbox.checked = task.completed;
+
+  // Вставляем чекбокс перед текстом
+  li.textContent = "";
+  li.appendChild(checkbox);
+  li.appendChild(document.createTextNode(" " + task.todo));
+
+  if (task.completed) {
+    li.classList.add("completed");
+  }
+
+  const deleteBtn = document.createElement("button");
+  deleteBtn.textContent = "Удалить";
+  deleteBtn.className = "btn";
+  li.appendChild(deleteBtn);
+
   return li;
 }
 
@@ -13,7 +35,7 @@ export function renderTask(task) {
   const li = createTaskElement(task);
   todoList.appendChild(li);
   //нужно ли строку ниже оставлять?
-  const tasks = getTasks();
+  // const tasks = getTasks();
 }
 
 export function clearList() {

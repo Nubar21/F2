@@ -1,17 +1,6 @@
-import { addTaskOnServer, API_BASE, updateTask, deleteTask } from './api.js';
-import { createTaskElement, clearList } from './ui.js';
-
-let tasks = [];
-export const spinner = document.getElementById("spinner");
-
-// Сохранение задач в localStorage
-function saveLocalTasks(tasks) {
-  localStorage.setItem('tasks', JSON.stringify(tasks));
-}
-
-// где-то в функции обновления списка:
-const taskElement = createTaskElement(task);
-todoList.appendChild(taskElement);
+import { addTaskOnServer, loadTasksFromServer, updateTask, deleteTask } from './api.js';
+import { todoForm, todoList, createTaskElement, renderTask, clearList } from './ui.js';
+import { getTasks, setTasks } from './state.js';
 
 // Отправка формы — добавление задачи
 todoForm.addEventListener("submit", function (e) {
@@ -49,6 +38,19 @@ todoList.addEventListener("click", function (e) {
     deleteTask(id);
   }
 });
+
+async function loadTasks() {
+  try {
+    const serverTasks = await loadTasksFromServer();
+    setTasks(serverTasks);
+    clearList();
+    const tasks = getTasks();
+    tasks.forEach(task => renderTask(task));
+  } catch (error) {
+    console.error("Ошибка при загрузке задач", error);
+    alert("Не удалось загрузить задачи");
+  }
+}
 
 // При загрузке страницы загружаем задачи с API
 loadTasks();
