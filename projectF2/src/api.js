@@ -16,7 +16,7 @@ export async function addTaskOnServer(task) {
         completed: task.completed,
         userId: task.userId,
       }),
-      return response.json();
+      // return response.json();
     });
     //обработка ошибок сети
     if (!response.ok) {

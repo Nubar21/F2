@@ -25,7 +25,7 @@ todoList.addEventListener("change", async function (e) {
       li.classList.remove("completed");
     }
 
-    await updateTask(task);
+    updateTask(task);
   }
 });
 
