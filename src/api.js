@@ -2,17 +2,17 @@
 import { spinner } from './ui.js'
 
 // Базовый URL API
-export const API_BASE = "https://dummyjson.com/todos";
+export const API_BASE = "https://jsonplaceholder.typicode.com";
 //сответствует строчке 45 исходного файла
 export async function addTaskOnServer(task) {
   try {
     spinner.style.display = "block";
-    const response = await fetch(`${API_BASE}/add`, {
+    const response = await fetch(`${API_BASE}/todos`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         id: task.id,
-        todo: task.todo,
+        title: task.title,
         completed: task.completed,
         userId: task.userId,
       }),
@@ -33,7 +33,7 @@ export async function addTaskOnServer(task) {
 
 export async function updateTask(task) {
   try {
-    const response = await fetch(`${API_BASE}/${task.id}`, {
+    const response = await fetch(`${API_BASE}/todos/${task.id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ completed: task.completed }),
@@ -51,7 +51,7 @@ export async function updateTask(task) {
 
 export async function deleteTask(taskId) {
   try {
-    const response = await fetch(`${API_BASE}/${id}`, {
+    const response = await fetch(`${API_BASE}/todos/${id}`, {
       method: "DELETE",
     });
     //обработка ошибок сети
@@ -73,7 +73,7 @@ export async function deleteTask(taskId) {
 export async function loadTasksFromServer(id) {
   spinner.style.display = "block";
   try {
-    const response = await fetch(API_BASE);
+    const response = await fetch(`${API_BASE}/users/1/todos`);
     //обработка ошибок сети
     if (!response.ok) {
       throw new Error(`Ошибка сети: ${response.status} ${response.statusText}`);
