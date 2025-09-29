@@ -1,9 +1,7 @@
 //только запросы к серверу
-import { spinner } from './ui.js'
+import { spinner } from "./ui.js";
 
-// Базовый URL API
 export const API_BASE = "https://jsonplaceholder.typicode.com";
-//сответствует строчке 45 исходного файла
 export async function addTaskOnServer(task) {
   try {
     spinner.style.display = "block";
@@ -16,7 +14,6 @@ export async function addTaskOnServer(task) {
         completed: task.completed,
         userId: task.userId,
       }),
-      // return response.json();
     });
     //обработка ошибок сети
     if (!response.ok) {
@@ -24,8 +21,7 @@ export async function addTaskOnServer(task) {
     }
     return await response.json();
   } catch (error) {
-    console.error("Ошибка добавления задачи:", error.message);
-    alert("Не удалось добавить задачу. Проверьте соединение с интернетом."); //обработка ошибок сети
+    handleError(error)
   } finally {
     spinner.style.display = "none";
   }
@@ -44,8 +40,7 @@ export async function updateTask(task) {
     }
     return await response.json(); // Можно обработать ответ, если нужно
   } catch (error) {
-    console.error("Ошибка обновления задачи:", error);
-    alert("Не удалось обновить задачу. Проверьте соединение с интернетом.");
+    handleError(error)
   }
 }
 
@@ -65,8 +60,7 @@ export async function deleteTask(taskId) {
     const li = todoList.querySelector(`li[data-id='${id}']`);
     if (li) li.remove();
   } catch (error) {
-    console.error("Ошибка удаления задачи:", error);
-    alert("Не удалось удалить задачу. Проверьте соединение с интернетом.");
+    handleError(error)
   }
 }
 
@@ -79,18 +73,14 @@ export async function loadTasksFromServer(id) {
       throw new Error(`Ошибка сети: ${response.status} ${response.statusText}`);
     }
     const data = await response.json();
-    // const tasks = data.todos; // массив задач от API
-    // console.log(tasks);
-    // todoList.innerHTML = ""; // очистка тех задач, которые в браузере находятся прямо сейчас, чтобы были только актуальные данные от сервера
-    // for (const task of tasks) {
-    //   createTaskElement(task);
-    // }
     return data.todos;
   } catch (error) {
-    console.error("Ошибка загрузки задач:", error); //если ошибка от сервера
-    //обработка ошибок сети
-    alert("Не удалось загрузить задачи. Проверьте соединение с интернетом.");
+    handleError(error)
   } finally {
     spinner.style.display = "none"; // скрытие спиннера
   }
+}
+export function handleError(error) {
+  console.error("Ошибка загрузки задач:", error.message);
+  alert("Не удалось загрузить задачи. Проверьте соединение с интернетом.");
 }

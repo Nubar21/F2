@@ -1,4 +1,4 @@
-import { addTaskOnServer, loadTasksFromServer, updateTask, deleteTask } from './api.js';
+import { addTaskOnServer, loadTasksFromServer, updateTask, deleteTask, handleError } from './api.js';
 import { todoForm, todoList, createTaskElement, renderTask, clearList } from './ui.js';
 import { getTasks, setTasks } from './state.js';
 
@@ -12,10 +12,14 @@ todoForm.addEventListener("submit", function (e) {
 todoList.addEventListener("change", async function (e) {
   if (e.target && e.target.type === "checkbox") {
     const li = e.target.closest("li");
-    if (!li) return;
+    if (!li) {
+      return;
+    }
     const id = Number(li.getAttribute("data-id"));
     const task = tasks.find((t) => t.id === id);
-    if (!task) return;
+    if (!task) {
+      return;
+    }
 
     task.completed = e.target.checked;
 
