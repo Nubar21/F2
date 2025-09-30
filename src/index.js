@@ -1,6 +1,7 @@
+import './styles.css';
 import { addTaskOnServer, loadTasksFromServer, updateTask, deleteTask, handleError } from './api.js';
 import { todoForm, todoList, createTaskElement, renderTask, clearList } from './ui.js';
-import { getTasks, setTasks } from './state.js';
+import { stateManager } from './state.js';
 
 // Отправка формы — добавление задачи
 todoForm.addEventListener("submit", function (e) {
@@ -16,7 +17,7 @@ todoList.addEventListener("change", async function (e) {
       return;
     }
     const id = Number(li.getAttribute("data-id"));
-    const task = tasks.find((t) => t.id === id);
+    const task = stateManager.getTasks.find((t) => t.id === id);
     if (!task) {
       return;
     }
@@ -46,9 +47,9 @@ todoList.addEventListener("click", function (e) {
 async function loadTasks() {
   try {
     const serverTasks = await loadTasksFromServer();
-    setTasks(serverTasks);
+    stateManager.setTasks(serverTasks);
     clearList();
-    const tasks = getTasks();
+    const tasks = stateManager.getTasks();
     tasks.forEach(task => renderTask(task));
   } catch (error) {
     console.error("Ошибка при загрузке задач", error);

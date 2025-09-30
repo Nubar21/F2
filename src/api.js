@@ -46,7 +46,7 @@ export async function updateTask(task) {
 
 export async function deleteTask(taskId) {
   try {
-    const response = await fetch(`${API_BASE}/todos/${id}`, {
+    const response = await fetch(`${API_BASE}/todos/${taskId}`, {
       method: "DELETE",
     });
     //обработка ошибок сети
@@ -64,7 +64,7 @@ export async function deleteTask(taskId) {
   }
 }
 
-export async function loadTasksFromServer(id) {
+export async function loadTasksFromServer() {
   document.querySelector('.spinner').style.display = 'block';
   try {
     const response = await fetch(`${API_BASE}/users/1/todos`);
@@ -73,7 +73,7 @@ export async function loadTasksFromServer(id) {
       throw new Error(`Ошибка сети: ${response.status} ${response.statusText}`);
     }
     const data = await response.json();
-    return data.todos;
+    return data;
   } catch (error) {
     handleError(error)
   } finally {

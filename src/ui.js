@@ -6,7 +6,7 @@ export const spinner = document.getElementById("spinner");
 
 export function createTaskElement(task) {
   const li = document.createElement("li");
-  li.textContent = task.todo;
+  li.textContent = task.title;
   li.setAttribute("data-id", task.id);
 
   const checkbox = document.createElement("input");
@@ -17,7 +17,7 @@ export function createTaskElement(task) {
   // Вставляем чекбокс перед текстом
   li.textContent = "";
   li.appendChild(checkbox);
-  li.appendChild(document.createTextNode(" " + task.todo));
+  li.appendChild(document.createTextNode(" " + task.title));
 
   if (task.completed) {
     li.classList.add("completed");
@@ -34,8 +34,6 @@ export function createTaskElement(task) {
 export function renderTask(task) {
   const li = createTaskElement(task);
   todoList.appendChild(li);
-  //нужно ли строку ниже оставлять?
-  // const tasks = getTasks();
 }
 
 export function clearList() {

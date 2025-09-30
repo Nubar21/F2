@@ -5,15 +5,12 @@ class Manager {
   constructor() {
     this.tasks = [];
   }
-  
-  let tasks = [];
 
-// Сохранение задач в localStorage
-function saveLocalTasks(tasks) {
-  localStorage.setItem('tasks', JSON.stringify(this.tasks));
-}
+  saveLocalTasks() {
+    localStorage.setItem('tasks', JSON.stringify(this.tasks));
+  }
 
-loadLocalTasks() {
+  loadLocalTasks() {
     const tasksData = localStorage.getItem('tasks');
     if (tasksData) {
       this.tasks = JSON.parse(tasksData);
@@ -24,6 +21,15 @@ loadLocalTasks() {
   getTasks() {
     return this.tasks;
   }
+
+  // Установка задач
+  setTasks(newTasks) {
+    this.tasks = newTasks;
+    this.saveLocalTasks();
+  }
+}
+
+export const stateManager = new Manager();
 
 async function addTaskState(text) {
   if (!text.trim()) {
@@ -38,8 +44,8 @@ async function addTaskState(text) {
     userId: 5,
   };
 
-    this.tasks.push(newTask);
-    this.saveLocalTasks();
+  this.tasks.push(newTask);
+  this.saveLocalTasks();
 
   try {
     const savedTask = await apiAddTask(newTask);
@@ -48,8 +54,8 @@ async function addTaskState(text) {
     return newTask;
   } catch (error) {
     // Если ошибка, удаляем из массива
-    tasks = tasks.filter(t => t !== newTask);
-    saveLocalTasks();
+    this.tasks = this.tasks.filter(t => t !== newTask);
+    this.saveLocalTasks();
     throw error;
   }
 }

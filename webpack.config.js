@@ -5,7 +5,7 @@ module.exports = {
   entry: './src/index.js',
   module: {
     rules: [
-      { test: /\.css$/, use: [ 'style-loader', 'css-loader' ] },
+      { test: /\.css$/, use: ['style-loader', 'css-loader'] },
       { test: /\.(js)$/, use: 'babel-loader' }
     ]
   },
@@ -14,7 +14,10 @@ module.exports = {
     filename: 'index_bundle.js'
   },
   plugins: [
-    new HtmlWebpackPlugin()
+    new HtmlWebpackPlugin({
+      template: './public/index.html',
+      favicon: './public/favicon.png'
+    })
   ],
   mode: "development"
 }
