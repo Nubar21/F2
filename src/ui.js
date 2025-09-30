@@ -41,18 +41,3 @@ export function renderTask(task) {
 export function clearList() {
   todoList.innerHTML = "";
 }
-
-//код от ИИ
-import { getTasks } from './state.js';
-
-export function addTaskToUI(task) {
-  // добавить новую задачу в DOM
-}
-
-export function updateTaskInUI(task) {
-  // обновить задачу в DOM
-}
-
-export function removeTaskFromUI(taskId) {
-  // удалить задачу из DOM
-}

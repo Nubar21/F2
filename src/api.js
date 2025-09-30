@@ -65,7 +65,7 @@ export async function deleteTask(taskId) {
 }
 
 export async function loadTasksFromServer(id) {
-  spinner.style.display = "block";
+  document.querySelector('.spinner').style.display = 'block';
   try {
     const response = await fetch(`${API_BASE}/users/1/todos`);
     //обработка ошибок сети
@@ -77,7 +77,7 @@ export async function loadTasksFromServer(id) {
   } catch (error) {
     handleError(error)
   } finally {
-    spinner.style.display = "none"; // скрытие спиннера
+    document.querySelector('.spinner').style.display = 'none'; // скрытие спиннера
   }
 }
 export function handleError(error) {

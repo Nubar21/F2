@@ -1,12 +1,29 @@
 //управление локальным состоянием
 import { addTaskOnServer as apiAddTask } from './api.js';
 
-let tasks = [];
+class Manager {
+  constructor() {
+    this.tasks = [];
+  }
+  
+  let tasks = [];
 
 // Сохранение задач в localStorage
 function saveLocalTasks(tasks) {
-  localStorage.setItem('tasks', JSON.stringify(tasks));
+  localStorage.setItem('tasks', JSON.stringify(this.tasks));
 }
+
+loadLocalTasks() {
+    const tasksData = localStorage.getItem('tasks');
+    if (tasksData) {
+      this.tasks = JSON.parse(tasksData);
+    }
+  }
+
+  // Получение всех задач
+  getTasks() {
+    return this.tasks;
+  }
 
 async function addTaskState(text) {
   if (!text.trim()) {
@@ -21,17 +38,13 @@ async function addTaskState(text) {
     userId: 5,
   };
 
-  tasks.push(newTask);
-  saveLocalTasks();
+    this.tasks.push(newTask);
+    this.saveLocalTasks();
 
   try {
-    // Вызываем функцию из api.js, которая делает запрос на сервер
     const savedTask = await apiAddTask(newTask);
-
-    // Обновляем локальный task (например, подставляем id, полученный с сервера)
     Object.assign(newTask, savedTask);
-
-    saveLocalTasks();
+    this.saveLocalTasks();
     return newTask;
   } catch (error) {
     // Если ошибка, удаляем из массива
@@ -39,27 +52,4 @@ async function addTaskState(text) {
     saveLocalTasks();
     throw error;
   }
-}
-
-//код от ИИ
-
-export function setTasks(newTasks) {
-  tasks = newTasks;
-}
-
-export function getTasks() {
-  return tasks;
-}
-
-export function addTask(task) {
-  tasks.push(task);
-}
-
-export function updateTask(updatedTask) {
-  const index = tasks.findIndex(t => t.id === updatedTask.id);
-  if (index !== -1) tasks[index] = updatedTask;
-}
-
-export function removeTask(taskId) {
-  tasks = tasks.filter(t => t.id !== taskId);
 }
