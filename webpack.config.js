@@ -16,8 +16,16 @@ module.exports = {
   plugins: [
     new HtmlWebpackPlugin({
       template: './public/index.html',
-      favicon: './public/favicon.png'
+      favicon: './public/favicon.ico'
     })
   ],
   mode: "development"
 }
+module.exports = {
+  // ваша конфигурация
+  stats: 'errors-warnings', // чтобы показывать ошибки и предупреждения
+  // или
+  infrastructureLogging: {
+    level: 'info',
+  },
+};
