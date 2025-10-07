@@ -3,7 +3,7 @@ export const todoInput = document.getElementById("todo-input");
 export const todoForm = document.getElementById("todo-form");
 export const todoList = document.getElementById("todo-list");
 export const spinner = document.getElementById("spinner");
-
+//Создает DOM-элемент <li> для отображения одной задачи
 export function createTaskElement(task) {
   const li = document.createElement("li");
   li.textContent = task.title;
@@ -30,12 +30,12 @@ export function createTaskElement(task) {
 
   return li;
 }
-
+//Отрисовывает задачу, добавляя созданный элемент в список
 export function renderTask(task) {
   const li = createTaskElement(task);
   todoList.appendChild(li);
 }
-
+//Очищает весь список задач
 export function clearList() {
   todoList.innerHTML = "";
 }

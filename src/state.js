@@ -5,11 +5,11 @@ class Manager {
   constructor() {
     this.tasks = [];
   }
-
+//сохраняет текущие задачи в localStorage в виде строки JSON
   saveLocalTasks() {
     localStorage.setItem('tasks', JSON.stringify(this.tasks));
   }
-
+//загружает состояние из localStorage 
   loadLocalTasks() {
     const tasksData = localStorage.getItem('tasks');
     if (tasksData) {
@@ -30,7 +30,7 @@ class Manager {
 }
 
 export const stateManager = new Manager();
-
+//отвечает за добавление новой задачи и синхронизацию этой задачи с сервером
 async function addTaskState(text) {
   if (!text.trim()) {
     throw new Error("Нужно ввести задачу");

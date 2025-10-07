@@ -2,7 +2,7 @@
 import { spinner } from "./ui.js";
 
 export const API_BASE = "https://jsonplaceholder.typicode.com";
-export async function addTaskOnServer(task) {
+export async function addTaskOnServer(task) { //вызывается, когда юзер отправляет форму
   try {
     spinner.style.display = "block";
     const response = await fetch(`${API_BASE}/todos`, {
@@ -19,14 +19,14 @@ export async function addTaskOnServer(task) {
     if (!response.ok) {
       throw new Error(`Ошибка сети: ${response.status} ${response.statusText}`);
     }
-    return await response.json();
+    return await response.json(); //если все хорошо, возвращает данные новой задачи
   } catch (error) {
-    handleError(error)
+    handleError(error) //иначе выдает ошибку
   } finally {
-    spinner.style.display = "none";
+    spinner.style.display = "none"; //скрытие спиннера
   }
 }
-
+//Обновляет статус выполнения задачи по id
 export async function updateTask(task) {
   try {
     const response = await fetch(`${API_BASE}/todos/${task.id}`, {
@@ -43,7 +43,7 @@ export async function updateTask(task) {
     handleError(error)
   }
 }
-
+//Удаляет задачу по id
 export async function deleteTask(taskId) {
   try {
     const response = await fetch(`${API_BASE}/todos/${taskId}`, {
@@ -63,7 +63,7 @@ export async function deleteTask(taskId) {
     handleError(error)
   }
 }
-
+//Загружает список задач с сервера
 export async function loadTasksFromServer() {
   document.querySelector('.spinner').style.display = 'block';
   try {
@@ -80,6 +80,7 @@ export async function loadTasksFromServer() {
     document.querySelector('.spinner').style.display = 'none'; // скрытие спиннера
   }
 }
+//В случае ошибок выполняется эта функция
 export function handleError(error) {
   console.error("Ошибка загрузки задач:", error.message);
   alert("Не удалось загрузить задачи. Проверьте соединение с интернетом.");

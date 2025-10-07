@@ -43,7 +43,7 @@ todoList.addEventListener("click", function (e) {
     deleteTask(id);
   }
 });
-
+//загрузка задачи с сервера
 async function loadTasks() {
   try {
     const serverTasks = await loadTasksFromServer();
