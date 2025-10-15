@@ -6,7 +6,16 @@ import { stateManager } from './state.js';
 // Отправка формы — добавление задачи
 todoForm.addEventListener("submit", function (e) {
   e.preventDefault();
-  addTask();
+  const title = todoInput.value.trim();
+  if (title !== "") {
+    const task = {
+      id: Date.now(),
+      title: title,
+      completed: false
+    };
+    renderTask(task);
+    todoInput.value = "";
+  }
 });
 
 // Отметка задачи выполненной/не выполненной

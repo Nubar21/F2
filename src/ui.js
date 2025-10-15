@@ -1,4 +1,5 @@
 //отрисовка и обновление интерфейса
+import './styles.css';
 export const todoInput = document.getElementById("todo-input");
 export const todoForm = document.getElementById("todo-form");
 export const todoList = document.getElementById("todo-list");
