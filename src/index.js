@@ -1,12 +1,21 @@
 import './styles.css';
 import { addTaskOnServer, loadTasksFromServer, updateTask, deleteTask, handleError } from './api.js';
-import { todoForm, todoList, createTaskElement, renderTask, clearList } from './ui.js';
+import { todoForm, todoList, createTaskElement, renderTask, clearList, todoInput } from './ui.js';
 import { stateManager } from './state.js';
 
 // Отправка формы — добавление задачи
 todoForm.addEventListener("submit", function (e) {
   e.preventDefault();
-  addTask();
+  const title = todoInput.value.trim();
+  if (title !== "") {
+    const task = {
+      id: Date.now(),
+      title: title,
+      completed: false
+    };
+    renderTask(task);
+    todoInput.value = "";
+  }
 });
 
 // Отметка задачи выполненной/не выполненной
@@ -43,7 +52,7 @@ todoList.addEventListener("click", function (e) {
     deleteTask(id);
   }
 });
-
+//загрузка задачи с сервера
 async function loadTasks() {
   try {
     const serverTasks = await loadTasksFromServer();

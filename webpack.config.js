@@ -21,11 +21,3 @@ module.exports = {
   ],
   mode: "development"
 }
-module.exports = {
-  // ваша конфигурация
-  stats: 'errors-warnings', // чтобы показывать ошибки и предупреждения
-  // или
-  infrastructureLogging: {
-    level: 'info',
-  },
-};
