@@ -1,6 +1,6 @@
 import './styles.css';
 import { addTaskOnServer, loadTasksFromServer, updateTask, deleteTask, handleError } from './api.js';
-import { todoForm, todoList, createTaskElement, renderTask, clearList } from './ui.js';
+import { todoForm, todoList, createTaskElement, renderTask, clearList, todoInput } from './ui.js';
 import { stateManager } from './state.js';
 
 // Отправка формы — добавление задачи
